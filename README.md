@@ -43,6 +43,21 @@
 | 아이콘 | Iconify (Solar) |
 | 모션 | CSS keyframes + IntersectionObserver |
 
+
+## 이미지 (img/ 폴더)
+
+제품 이미지는 `img/` 폴더의 SVG 플레이스홀더로 연결되어 있습니다 (상대경로).
+
+| 파일 | 사용 위치 |
+|------|-----------|
+| `img/kcab.png` | 케이캡 (Medicine) |
+| `img/condition.png` | 컨디션 (Health) |
+| `img/bewants.png` | 비원츠 (Beauty) |
+
+제품 이미지는 모두 `img/` 폴더에 로컬로 포함되어 있으며 상대경로로 연결됩니다.
+다른 사진으로 바꾸려면 같은 파일명으로 덮어쓰거나 `index.html`의 `src` 경로를 수정하면 됩니다.
+이미지 로드 실패 시 텍스트 폴백이 자동으로 표시됩니다.
+
 ## 배포 (GitHub Pages)
 
 1. 이 저장소를 GitHub에 푸시합니다.
