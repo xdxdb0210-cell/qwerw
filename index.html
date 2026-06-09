@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko" class="no-js">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HK이노엔 | innovate New & Next</title>
+<meta name="description" content="바이오헬스기업 HK이노엔. 케이캡, 컨디션, 비원츠 등 전문의약품과 헬스·뷰티 제품, R&D, ESG 정보를 소개합니다." />
+<meta name="keywords" content="HK이노엔, 케이캡, 컨디션, 헛개수, 비원츠, 전문의약품, 바이오헬스, 신약, ESG" />
+<meta name="theme-color" content="#1a7a5e" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="HK이노엔 | innovate New & Next" />
+<meta property="og:description" content="멈추지 않는 혁신으로 글로벌 바이오헬스 기업으로 도약하는 HK이노엔." />
+<meta property="og:image" content="https://www.inno-n.com/assets/img/common/og_image.png" />
+<meta property="og:url" content="https://www.inno-n.com/" />
+<link rel="canonical" href="https://www.inno-n.com/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a7a5e'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E" />
+
+<!--
+  ============================================================
+  HK이노엔 컨셉 리디자인 — 단일 HTML 파일
+  보완 원칙(첨부 지침 반영):
+   1) 디자인 토큰 중앙화 — 모든 색/폰트/간격/모션은 :root 토큰으로만 정의.
+      임의 색상 코드 직접 사용 최소화 (지침 [GATES] 토큰 게이트).
+   2) 접근성/SEO — skip-link, ARIA, prefers-reduced-motion, 시맨틱 구조.
+   3) 견고성 — 이미지 로드 실패 폴백, JS 미동작 시에도 콘텐츠 표시.
+  디자인 표준(Supanova): Clean Structural, 더블베젤, cubic-bezier 모션,
+   Korean keep-all, Iconify Solar, Pretendard+Outfit 유지.
+  ============================================================
+-->
+
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+
+<style>
+  /* ===== DESIGN TOKENS (단일 출처) ===== */
+  :root {
+    --c-bg:#f7f9f8; --c-surface:#ffffff; --c-ink:#11221c;
+    --c-ink-60:rgba(17,34,28,.60); --c-ink-55:rgba(17,34,28,.55);
+    --c-ink-40:rgba(17,34,28,.40); --c-ink-05:rgba(17,34,28,.05);
+    --c-brand-50:#eef7f3; --c-brand-100:#d6ece2; --c-brand-200:#aed9c6;
+    --c-brand-300:#7cc0a4; --c-brand-400:#4ba382; --c-brand-500:#2a8a68;
+    --c-brand-600:#1a7a5e; --c-brand-700:#155f4a; --c-brand-800:#134c3c;
+    --c-amber:#b45309; --c-rose:#be185d;
+    --ease:cubic-bezier(.16,1,.3,1); --dur:.5s;
+    --sh-card:0 20px 50px -25px rgba(17,34,28,.15);
+    --sh-card-lg:0 30px 70px -30px rgba(17,34,28,.18);
+    --sh-hover:0 40px 90px -40px rgba(17,34,28,.25);
+    --sh-brand:0 18px 40px -16px rgba(26,122,94,.8);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--c-bg); color: var(--c-ink); -webkit-font-smoothing: antialiased;
+    font-family: 'Pretendard', system-ui, sans-serif; }
+  ::selection { background: var(--c-brand-600); color: #fff; }
+  .break-keep { word-break: keep-all; }
+  .tnum { font-variant-numeric: tabular-nums; }
+  .font-display { font-family: 'Outfit','Pretendard',sans-serif; }
+
+  /* token-bound utilities */
+  .t-ink{color:var(--c-ink)} .t-ink60{color:var(--c-ink-60)} .t-ink55{color:var(--c-ink-55)} .t-ink40{color:var(--c-ink-40)}
+  .t-brand600{color:var(--c-brand-600)} .t-brand700{color:var(--c-brand-700)} .t-brand300{color:var(--c-brand-300)}
+  .bg-surface{background:var(--c-surface)} .bg-ink{background:var(--c-ink)}
+  .ring-ink05{box-shadow:0 0 0 1px var(--c-ink-05)}
+  .border-ink05{border-color:var(--c-ink-05)}
+
+  .skip{position:absolute;left:-999px;top:0;z-index:100;background:var(--c-brand-600);color:#fff;
+    padding:.75rem 1.25rem;border-radius:0 0 .75rem 0;font-weight:600}
+  .skip:focus{left:0}
+
+  .reveal{opacity:0;transform:translateY(2rem);filter:blur(4px);
+    transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+  .reveal.in{opacity:1;transform:translateY(0);filter:blur(0)}
+  .silk{transition:all var(--dur) var(--ease)}
+
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  .float-a{animation:float 7s ease-in-out infinite} .float-b{animation:float 9s ease-in-out infinite}
+  @keyframes spinSlow{to{transform:rotate(360deg)}} .mesh-rotate{animation:spinSlow 40s linear infinite}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}} .marquee-track{animation:marquee 32s linear infinite}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1!important;transform:none!important;filter:none!important}
+  }
+  .no-js .reveal{opacity:1;transform:none;filter:none}
+
+  .noise{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.025;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero-grid{background-image:linear-gradient(rgba(26,122,94,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,122,94,.05) 1px,transparent 1px);background-size:56px 56px}
+
+  #nav{transition:all var(--dur) var(--ease)}
+  .nav-scrolled{background:rgba(255,255,255,.72);backdrop-filter:blur(18px);box-shadow:0 10px 40px -20px rgba(17,34,28,.25)}
+
+  a:focus-visible,button:focus-visible{outline:2px solid var(--c-brand-600);outline-offset:3px;border-radius:8px}
+
+  .sns:hover{background:var(--c-brand-600)!important;color:#fff!important}
+  .imgbox{position:relative}
+  .imgbox img.failed{display:none}
+  .imgbox img.failed + .imgfallback{display:flex}
+  .imgfallback{display:none;position:absolute;inset:0;align-items:center;justify-content:center;font-weight:600}
+</style>
+
+<noscript><style>.reveal{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<a href="#main" class="skip">본문으로 건너뛰기</a>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ========== NAV ========== -->
+<header class="fixed top-0 inset-x-0 z-40 px-4 pt-4">
+  <nav id="nav" class="max-w-7xl mx-auto flex items-center justify-between rounded-full px-5 sm:px-7 py-3 silk" style="background:rgba(255,255,255,.7)" aria-label="주요 메뉴">
+    <a href="#top" class="flex items-center gap-2.5 silk" aria-label="HK이노엔 홈">
+      <span class="grid place-items-center w-9 h-9 rounded-xl text-white font-display font-bold text-lg" style="background:var(--c-brand-600);box-shadow:0 8px 20px -8px rgba(26,122,94,.7)">H</span>
+      <span class="font-display font-bold text-lg tracking-tight t-ink">HK이노엔</span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-1 text-[15px] font-medium t-ink60">
+      <li><a href="#company" class="silk px-3.5 py-2 rounded-full hover:bg-[var(--c-brand-50)] hover:text-[var(--c-brand-700)]">회사소개</a></li>
+      <li><a href="#products" class="silk px-3.5 py-2 rounded-full hover:bg-[var(--c-brand-50)] hover:text-[var(--c-brand-700)]">제품</a></li>
+      <li><a href="#rnd" class="silk px-3.5 py-2 rounded-full hover:bg-[var(--c-brand-50)] hover:text-[var(--c-brand-700)]">R&D</a></li>
+      <li><a href="#esg" class="silk px-3.5 py-2 rounded-full hover:bg-[var(--c-brand-50)] hover:text-[var(--c-brand-700)]">ESG</a></li>
+      <li><a href="#news" class="silk px-3.5 py-2 rounded-full hover:bg-[var(--c-brand-50)] hover:text-[var(--c-brand-700)]">뉴스</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href="#inquiry" class="hidden sm:inline-flex items-center gap-2 silk rounded-full text-white pl-5 pr-2 py-2 text-sm font-semibold hover:scale-[1.03] active:scale-[.97]" style="background:var(--c-ink)">
+        문의하기
+        <span class="grid place-items-center w-7 h-7 rounded-full bg-white/15" aria-hidden="true"><iconify-icon icon="solar:arrow-right-up-linear" class="text-base"></iconify-icon></span>
+      </a>
+      <button id="burger" class="lg:hidden grid place-items-center w-11 h-11 rounded-full silk" style="background:var(--c-ink-05)" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobileMenu">
+        <iconify-icon icon="solar:hamburger-menu-linear" class="text-2xl t-ink" aria-hidden="true"></iconify-icon>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile overlay -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="모바일 메뉴">
+  <div class="absolute inset-0 backdrop-blur-2xl" style="background:rgba(17,34,28,.3)"></div>
+  <div class="relative h-full flex flex-col items-center justify-center gap-3 text-center">
+    <button id="closeMenu" class="absolute top-7 right-6 grid place-items-center w-12 h-12 rounded-full bg-white/15 text-white" aria-label="메뉴 닫기">
+      <iconify-icon icon="solar:close-circle-linear" class="text-3xl" aria-hidden="true"></iconify-icon>
+    </button>
+    <a href="#company" class="m-link text-white text-3xl font-display font-semibold">회사소개</a>
+    <a href="#products" class="m-link text-white text-3xl font-display font-semibold">제품</a>
+    <a href="#rnd" class="m-link text-white text-3xl font-display font-semibold">R&D</a>
+    <a href="#esg" class="m-link text-white text-3xl font-display font-semibold">ESG</a>
+    <a href="#news" class="m-link text-white text-3xl font-display font-semibold">뉴스</a>
+    <a href="#inquiry" class="m-link mt-4 inline-flex items-center gap-2 text-white rounded-full px-7 py-4 text-lg font-semibold" style="background:var(--c-brand-500)">문의하기 <iconify-icon icon="solar:arrow-right-linear" aria-hidden="true"></iconify-icon></a>
+  </div>
+</div>
+
+<main id="main">
+<div id="top"></div>
+
+<!-- ========== HERO ========== -->
+<section class="relative min-h-[100dvh] flex items-center pt-28 pb-20 overflow-hidden" aria-labelledby="hero-title">
+  <div class="absolute inset-0 hero-grid" aria-hidden="true"></div>
+  <div class="absolute -top-40 -right-40 w-[42rem] h-[42rem] rounded-full blur-3xl mesh-rotate" style="background:rgba(174,217,198,.4)" aria-hidden="true"></div>
+  <div class="absolute -bottom-52 -left-40 w-[36rem] h-[36rem] rounded-full blur-3xl float-b" style="background:rgba(214,236,226,.6)" aria-hidden="true"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7">
+      <span class="reveal inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold" style="background:rgba(26,122,94,.1);color:var(--c-brand-700)">
+        <span class="w-1.5 h-1.5 rounded-full" style="background:var(--c-brand-500)"></span> Bio-Health Company
+      </span>
+      <h1 id="hero-title" class="reveal mt-6 font-display font-extrabold tracking-tight leading-[1.04] t-ink text-5xl sm:text-6xl lg:text-7xl break-keep" style="text-wrap:balance">
+        innovate<br><span class="t-brand600">New &amp; Next</span>
+      </h1>
+      <p class="reveal mt-7 max-w-xl text-lg sm:text-xl t-ink60 leading-relaxed break-keep">
+        인류의 건강을 책임지는 선도 기업이자 미래를 창조하는 핵심 산업의 리더로서,
+        HK이노엔은 멈추지 않는 혁신으로 나아갑니다.
+      </p>
+      <div class="reveal mt-10 flex flex-wrap items-center gap-3">
+        <a href="#products" class="group inline-flex items-center gap-2 silk rounded-full text-white pl-7 pr-2.5 py-3.5 text-base font-semibold hover:scale-[1.02] active:scale-[.98]" style="background:var(--c-brand-600);box-shadow:var(--sh-brand)">
+          제품 살펴보기
+          <span class="grid place-items-center w-9 h-9 rounded-full bg-white/15 silk group-hover:translate-x-1" aria-hidden="true"><iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon></span>
+        </a>
+        <a href="#rnd" class="silk inline-flex items-center gap-2 rounded-full bg-surface t-ink px-6 py-3.5 text-base font-semibold ring-ink05 hover:bg-[var(--c-brand-50)]">
+          R&amp;D 알아보기
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+      <div class="reveal float-a col-span-2 rounded-[2rem] ring-ink05 p-1.5" style="background:rgba(255,255,255,.6);box-shadow:var(--sh-card-lg)">
+        <div class="rounded-[calc(2rem-0.375rem)] text-white p-7" style="background:linear-gradient(135deg,var(--c-brand-600),var(--c-brand-800));box-shadow:inset 0 1px 1px rgba(255,255,255,.15)">
+          <p class="text-sm text-white/70 font-medium">국내 30호 신약 · 시장 점유율 1위</p>
+          <p class="mt-2 font-display text-4xl font-bold tnum">케이캡<span class="t-brand300">®</span></p>
+          <p class="mt-1 text-white/60 text-sm break-keep">소화성 궤양용제 시장을 선도하는 P-CAB 신약</p>
+        </div>
+      </div>
+      <div class="reveal rounded-[1.75rem] bg-surface ring-ink05 p-6" style="box-shadow:var(--sh-card)">
+        <p class="font-display text-3xl font-bold t-brand600 tnum">38<span class="text-xl">개국</span></p>
+        <p class="mt-1 text-sm t-ink55 break-keep">케이캡 기술수출 진출국</p>
+      </div>
+      <div class="reveal rounded-[1.75rem] bg-surface ring-ink05 p-6" style="box-shadow:var(--sh-card)">
+        <p class="font-display text-3xl font-bold t-brand600 tnum">3<span class="text-xl">개</span></p>
+        <p class="mt-1 text-sm t-ink55 break-keep">신약·바이오·헬스뷰티 연구소</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="#trust" class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 t-ink40 text-xs font-medium tracking-widest" aria-label="아래로 스크롤">
+    SCROLL <iconify-icon icon="solar:double-alt-arrow-down-linear" class="text-lg animate-bounce" aria-hidden="true"></iconify-icon>
+  </a>
+</section>
+
+<!-- ========== TRUST MARQUEE ========== -->
+<section id="trust" class="py-10 border-y border-ink05 overflow-hidden" style="background:rgba(255,255,255,.5)" aria-label="대표 브랜드">
+  <p class="text-center text-xs uppercase tracking-[0.2em] t-ink40 font-semibold mb-6">대표 브랜드 포트폴리오</p>
+  <div class="relative">
+    <div class="flex gap-16 w-max marquee-track t-ink40 font-display font-semibold text-2xl whitespace-nowrap" aria-hidden="true">
+      <span>케이캡</span><span>컨디션</span><span>헛개수</span><span>비원츠</span><span>새싹보리</span><span>로바젯</span><span>스칼프메드</span><span>클레더마</span>
+      <span>케이캡</span><span>컨디션</span><span>헛개수</span><span>비원츠</span><span>새싹보리</span><span>로바젯</span><span>스칼프메드</span><span>클레더마</span>
+    </div>
+    <div class="absolute inset-y-0 left-0 w-24" style="background:linear-gradient(90deg,var(--c-bg),transparent)"></div>
+    <div class="absolute inset-y-0 right-0 w-24" style="background:linear-gradient(270deg,var(--c-bg),transparent)"></div>
+  </div>
+</section>
+
+<!-- ========== COMPANY ========== -->
+<section id="company" class="py-24 md:py-32" aria-labelledby="company-title">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="lg:col-span-5 reveal">
+      <span class="text-xs uppercase tracking-[0.18em] font-semibold t-brand600">Company</span>
+      <h2 id="company-title" class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight break-keep" style="text-wrap:balance">
+        전문의약품과 헬스·뷰티,<br>기술 우위의 경쟁력
+      </h2>
+      <p class="mt-6 text-lg t-ink60 leading-relaxed break-keep max-w-md">
+        HK이노엔은 전문의약품, 헬스, 뷰티 전 영역에서 탄탄한 사업 경쟁력과
+        탁월한 제품력을 바탕으로 글로벌 바이오헬스 기업으로 도약하고 있습니다.
+      </p>
+      <a href="#products" class="mt-8 group inline-flex items-center gap-2 t-brand700 font-semibold silk hover:gap-3">
+        사업 영역 자세히 보기 <iconify-icon icon="solar:arrow-right-linear" class="silk group-hover:translate-x-1" aria-hidden="true"></iconify-icon>
+      </a>
+    </div>
+
+    <div class="lg:col-span-7 grid grid-cols-6 gap-4 auto-rows-[150px]">
+      <article class="reveal col-span-6 sm:col-span-4 row-span-2 rounded-[2rem] bg-ink text-white p-8 flex flex-col justify-between overflow-hidden relative silk hover:scale-[1.01]">
+        <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full blur-2xl" style="background:rgba(42,138,104,.3)" aria-hidden="true"></div>
+        <iconify-icon icon="solar:pill-bold" class="text-4xl t-brand300 relative" aria-hidden="true"></iconify-icon>
+        <div class="relative">
+          <h3 class="font-display text-2xl font-bold">전문의약품</h3>
+          <p class="mt-1.5 text-white/55 text-sm break-keep">케이캡, 로바젯, 기초수액 등 환자 곁의 핵심 치료제</p>
+        </div>
+      </article>
+      <article class="reveal col-span-3 sm:col-span-2 rounded-[1.75rem] text-white p-6 flex flex-col justify-between silk hover:scale-[1.02]" style="background:var(--c-brand-600)">
+        <iconify-icon icon="solar:bottle-bold" class="text-3xl t-brand300" aria-hidden="true"></iconify-icon>
+        <h3 class="font-display text-xl font-bold leading-tight">헬스</h3>
+      </article>
+      <article class="reveal col-span-3 sm:col-span-2 rounded-[1.75rem] bg-surface ring-ink05 p-6 flex flex-col justify-between silk hover:scale-[1.02]">
+        <iconify-icon icon="solar:cosmetic-bold" class="text-3xl t-brand600" aria-hidden="true"></iconify-icon>
+        <h3 class="font-display text-xl font-bold leading-tight t-ink">뷰티</h3>
+      </article>
+      <article class="reveal col-span-6 sm:col-span-3 rounded-[1.75rem] bg-surface ring-ink05 p-6 flex items-center gap-4 silk hover:scale-[1.01]">
+        <p class="font-display text-4xl font-bold t-brand600 tnum">1976</p>
+        <p class="text-sm t-ink55 break-keep leading-snug">반세기에 걸친<br>제약 헤리티지</p>
+      </article>
+      <article class="reveal col-span-6 sm:col-span-3 rounded-[1.75rem] ring-1 p-6 flex items-center gap-4 silk hover:scale-[1.01]" style="background:linear-gradient(135deg,var(--c-brand-50),var(--c-brand-100));border-color:rgba(174,217,198,.4)">
+        <p class="font-display text-4xl font-bold t-brand700 tnum">오송</p>
+        <p class="text-sm t-ink55 break-keep leading-snug">최첨단 GMP<br>스마트 생산시설</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PRODUCTS ========== -->
+<section id="products" class="py-24 md:py-32 border-y border-ink05" style="background:rgba(255,255,255,.6)" aria-labelledby="products-title">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <span class="text-xs uppercase tracking-[0.18em] font-semibold t-brand600">Products</span>
+      <h2 id="products-title" class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight break-keep" style="text-wrap:balance">
+        일상 곁의 건강, 그 이름들
+      </h2>
+      <p class="mt-5 text-lg t-ink60 break-keep">전문의약품부터 헬스·뷰티까지, 검증된 제품력으로 신뢰를 만듭니다.</p>
+    </div>
+
+    <div class="mt-16 space-y-6">
+      <article class="reveal group grid md:grid-cols-2 gap-8 items-center rounded-[2.5rem] bg-surface ring-ink05 p-6 md:p-8 silk hover:shadow-[var(--sh-hover)]">
+        <div class="order-2 md:order-1">
+          <span class="inline-block rounded-full text-[11px] font-semibold uppercase tracking-wider px-3 py-1" style="background:rgba(26,122,94,.1);color:var(--c-brand-700)">Medicine</span>
+          <h3 class="mt-4 font-display text-3xl font-bold t-ink">케이캡<span style="color:var(--c-brand-500)">®</span></h3>
+          <p class="mt-3 t-ink60 leading-relaxed break-keep">
+            인체적용시험으로 효과를 입증한 국내 30호 신약. 위식도역류질환 치료의
+            새로운 기준을 제시하며 소화성 궤양용제 시장 점유율 1위를 지키고 있습니다.
+          </p>
+        </div>
+        <div class="order-1 md:order-2 imgbox rounded-[1.75rem] aspect-[4/3] grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,var(--c-brand-50),var(--c-brand-100))">
+          <img src="https://www.inno-n.com/upload/product/20240318155259.jpg" alt="케이캡정 제품 이미지" loading="lazy" decoding="async" onerror="this.classList.add('failed')" class="max-h-[78%] object-contain drop-shadow-xl silk group-hover:scale-105" />
+          <span class="imgfallback font-display text-2xl t-brand600">케이캡®</span>
+        </div>
+      </article>
+
+      <article class="reveal group grid md:grid-cols-2 gap-8 items-center rounded-[2.5rem] bg-surface ring-ink05 p-6 md:p-8 silk hover:shadow-[var(--sh-hover)]">
+        <div class="imgbox rounded-[1.75rem] aspect-[4/3] grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#fffaf0,#fde8d0)">
+          <img src="https://www.inno-n.com/upload/product/20250526164706.png" alt="컨디션 제품 이미지" loading="lazy" decoding="async" onerror="this.classList.add('failed')" class="max-h-[80%] object-contain drop-shadow-xl silk group-hover:scale-105" />
+          <span class="imgfallback font-display text-2xl" style="color:var(--c-amber)">컨디션</span>
+        </div>
+        <div>
+          <span class="inline-block rounded-full text-[11px] font-semibold uppercase tracking-wider px-3 py-1" style="background:rgba(180,83,9,.1);color:var(--c-amber)">Health</span>
+          <h3 class="mt-4 font-display text-3xl font-bold t-ink">컨디션</h3>
+          <p class="mt-3 t-ink60 leading-relaxed break-keep">
+            인체적용시험으로 숙취 개선 효과를 확인한 대한민국 대표 숙취해소제.
+            함께 출시한 헛개수와 함께 헬스 음료 시장에서 꾸준한 사랑을 받고 있습니다.
+          </p>
+        </div>
+      </article>
+
+      <article class="reveal group grid md:grid-cols-2 gap-8 items-center rounded-[2.5rem] bg-surface ring-ink05 p-6 md:p-8 silk hover:shadow-[var(--sh-hover)]">
+        <div class="order-2 md:order-1">
+          <span class="inline-block rounded-full text-[11px] font-semibold uppercase tracking-wider px-3 py-1" style="background:rgba(190,24,93,.1);color:var(--c-rose)">Beauty</span>
+          <h3 class="mt-4 font-display text-3xl font-bold t-ink">비원츠</h3>
+          <p class="mt-3 t-ink60 leading-relaxed break-keep">
+            완도 김 유래 PDRN, 펩타이드 등 검증된 성분으로 완성한 더마 코스메틱.
+            올리브영을 통해 미국 현지 소비자까지 만나며 글로벌 무대로 나아갑니다.
+          </p>
+        </div>
+        <div class="order-1 md:order-2 imgbox rounded-[1.75rem] aspect-[4/3] grid place-items-center overflow-hidden" style="background:linear-gradient(135deg,#fdf2f6,#fbd5e4)">
+          <img src="https://www.inno-n.com/upload/product/20250918102559.png" alt="비원츠 선스틱 제품 이미지" loading="lazy" decoding="async" onerror="this.classList.add('failed')" class="max-h-[80%] object-contain drop-shadow-xl silk group-hover:scale-105" />
+          <span class="imgfallback font-display text-2xl" style="color:var(--c-rose)">비원츠</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== R&D ========== -->
+<section id="rnd" class="py-24 md:py-32" aria-labelledby="rnd-title">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs uppercase tracking-[0.18em] font-semibold t-brand600">R&amp;D</span>
+      <h2 id="rnd-title" class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight break-keep" style="text-wrap:balance">
+        멈추지 않는 연구,<br>도전과 성취의 역사
+      </h2>
+      <p class="mt-5 text-lg t-ink60 break-keep">합리적 투자와 끈질긴 연구로 글로벌 리딩 바이오헬스 기업을 향해 나아갑니다.</p>
+    </div>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-5">
+      <article class="reveal silk rounded-[2rem] bg-surface ring-ink05 p-8 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl" style="background:rgba(26,122,94,.1);color:var(--c-brand-700)"><iconify-icon icon="solar:test-tube-bold" class="text-3xl" aria-hidden="true"></iconify-icon></span>
+        <h3 class="mt-6 font-display text-2xl font-bold">신약 연구소</h3>
+        <p class="mt-3 t-ink55 break-keep leading-relaxed">소화, 암, 면역질환을 중심으로 글로벌 무대가 주목하는 신약을 연구합니다.</p>
+      </article>
+      <article class="reveal silk rounded-[2rem] bg-surface ring-ink05 p-8 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl" style="background:rgba(26,122,94,.1);color:var(--c-brand-700)"><iconify-icon icon="solar:dna-bold" class="text-3xl" aria-hidden="true"></iconify-icon></span>
+        <h3 class="mt-6 font-display text-2xl font-bold">바이오 연구소</h3>
+        <p class="mt-3 t-ink55 break-keep leading-relaxed">감염 예방백신과 함께 세포·유전자 치료제 등 미래 분야를 연구합니다.</p>
+      </article>
+      <article class="reveal silk rounded-[2rem] bg-surface ring-ink05 p-8 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <span class="grid place-items-center w-14 h-14 rounded-2xl" style="background:rgba(26,122,94,.1);color:var(--c-brand-700)"><iconify-icon icon="solar:leaf-bold" class="text-3xl" aria-hidden="true"></iconify-icon></span>
+        <h3 class="mt-6 font-display text-2xl font-bold">헬스&amp;뷰티 연구소</h3>
+        <p class="mt-3 t-ink55 break-keep leading-relaxed">개별인정형 소재와 기능성 식품으로 건강한 삶의 새로운 기준을 제시합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ESG ========== -->
+<section id="esg" class="py-24 md:py-32 bg-ink text-white relative overflow-hidden" aria-labelledby="esg-title">
+  <div class="absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full blur-3xl float-a" style="background:rgba(42,138,104,.15)" aria-hidden="true"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl reveal">
+      <span class="text-xs uppercase tracking-[0.18em] font-semibold t-brand300">Sustainability</span>
+      <h2 id="esg-title" class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight leading-tight break-keep" style="text-wrap:balance">
+        Heal the World<br>for a Better Life
+      </h2>
+      <p class="mt-5 text-lg text-white/60 break-keep">인류의 건강과 지속가능한 환경을 도모하며, 남다른 사명감으로 사회적 책임을 실천합니다.</p>
+    </div>
+
+    <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <article class="reveal silk rounded-[1.75rem] bg-white/5 ring-1 ring-white/10 p-7 hover:bg-white/10">
+        <iconify-icon icon="solar:scale-bold" class="text-3xl t-brand300" aria-hidden="true"></iconify-icon>
+        <h3 class="mt-5 font-display text-xl font-bold">윤리경영</h3>
+        <p class="mt-2 text-white/55 text-sm break-keep">공정한 경쟁과 투명한 경영으로 사회적 책임을 수행합니다.</p>
+      </article>
+      <article class="reveal silk rounded-[1.75rem] bg-white/5 ring-1 ring-white/10 p-7 hover:bg-white/10">
+        <iconify-icon icon="solar:hand-heart-bold" class="text-3xl t-brand300" aria-hidden="true"></iconify-icon>
+        <h3 class="mt-5 font-display text-xl font-bold">사회공헌</h3>
+        <p class="mt-2 text-white/55 text-sm break-keep">HK이노엔만의 나눔 활동으로 지역사회에 건강한 기쁨을 전합니다.</p>
+      </article>
+      <article class="reveal silk rounded-[1.75rem] bg-white/5 ring-1 ring-white/10 p-7 hover:bg-white/10">
+        <iconify-icon icon="solar:planet-bold" class="text-3xl t-brand300" aria-hidden="true"></iconify-icon>
+        <h3 class="mt-5 font-display text-xl font-bold">환경경영</h3>
+        <p class="mt-2 text-white/55 text-sm break-keep">안전·건강·친환경 기반의 체계적인 SHE 경영시스템을 구축합니다.</p>
+      </article>
+      <article class="reveal silk rounded-[1.75rem] bg-white/5 ring-1 ring-white/10 p-7 hover:bg-white/10">
+        <iconify-icon icon="solar:buildings-3-bold" class="text-3xl t-brand300" aria-hidden="true"></iconify-icon>
+        <h3 class="mt-5 font-display text-xl font-bold">지배구조</h3>
+        <p class="mt-2 text-white/55 text-sm break-keep">이해관계자의 신뢰를 위해 지배구조를 투명하게 공시합니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========== NEWS ========== -->
+<section id="news" class="py-24 md:py-32" aria-labelledby="news-title">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-6 reveal">
+      <div>
+        <span class="text-xs uppercase tracking-[0.18em] font-semibold t-brand600">News</span>
+        <h2 id="news-title" class="mt-4 font-display text-4xl md:text-5xl font-bold tracking-tight break-keep">최신 소식</h2>
+      </div>
+      <a href="#" class="silk inline-flex items-center gap-2 t-brand700 font-semibold hover:gap-3">전체보기 <iconify-icon icon="solar:arrow-right-linear" aria-hidden="true"></iconify-icon></a>
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <a href="#" class="reveal group silk rounded-[2rem] bg-surface ring-ink05 p-7 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <time class="text-sm t-ink40 tnum font-medium" datetime="2026-06-09">2026.06.09</time>
+        <h3 class="mt-3 font-display text-xl font-bold leading-snug break-keep">도입 GLP-1 신약, 세마글루타이드 직접 비교 임상서 우월성 확인</h3>
+        <span class="mt-4 inline-flex items-center gap-1.5 t-brand700 text-sm font-semibold silk group-hover:gap-2.5">자세히 보기 <iconify-icon icon="solar:arrow-right-up-linear" aria-hidden="true"></iconify-icon></span>
+      </a>
+      <a href="#" class="reveal group silk rounded-[2rem] bg-surface ring-ink05 p-7 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <time class="text-sm t-ink40 tnum font-medium" datetime="2026-06-09">2026.06.09</time>
+        <h3 class="mt-3 font-display text-xl font-bold leading-snug break-keep">뷰티브랜드 비원츠, 올리브영 통해 미국 현지 소비자 공략</h3>
+        <span class="mt-4 inline-flex items-center gap-1.5 t-brand700 text-sm font-semibold silk group-hover:gap-2.5">자세히 보기 <iconify-icon icon="solar:arrow-right-up-linear" aria-hidden="true"></iconify-icon></span>
+      </a>
+      <a href="#" class="reveal group silk rounded-[2rem] bg-surface ring-ink05 p-7 hover:-translate-y-1.5 hover:shadow-[var(--sh-hover)]">
+        <time class="text-sm t-ink40 tnum font-medium" datetime="2026-06-01">2026.06.01</time>
+        <h3 class="mt-3 font-display text-xl font-bold leading-snug break-keep">국내 유일 JAK-1 억제제 반려동물 아토피 신약 3상 성공</h3>
+        <span class="mt-4 inline-flex items-center gap-1.5 t-brand700 text-sm font-semibold silk group-hover:gap-2.5">자세히 보기 <iconify-icon icon="solar:arrow-right-up-linear" aria-hidden="true"></iconify-icon></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section id="inquiry" class="px-4 pb-24" aria-labelledby="cta-title">
+  <div class="reveal max-w-7xl mx-auto rounded-[2.5rem] text-white px-8 py-16 md:px-16 md:py-20 relative overflow-hidden" style="background:linear-gradient(135deg,var(--c-brand-600),var(--c-brand-800))">
+    <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-white/10 blur-2xl float-b" aria-hidden="true"></div>
+    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+      <div>
+        <h2 id="cta-title" class="font-display text-3xl md:text-4xl font-bold tracking-tight break-keep" style="text-wrap:balance">궁금한 점이 있으신가요?</h2>
+        <p class="mt-4 text-white/70 text-lg break-keep max-w-md">문의를 남겨주시면 담당자가 빠르게 답변 드리겠습니다.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href="https://www.inno-n.com/inquiry/index" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 silk rounded-full bg-white t-brand700 pl-7 pr-2.5 py-3.5 font-semibold hover:scale-[1.02] active:scale-[.98]">
+          문의하러 가기
+          <span class="grid place-items-center w-9 h-9 rounded-full silk group-hover:translate-x-1" style="background:rgba(26,122,94,.1)" aria-hidden="true"><iconify-icon icon="solar:arrow-right-linear" class="text-lg"></iconify-icon></span>
+        </a>
+        <a href="https://www.innonmall.com" target="_blank" rel="noopener" class="silk inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 text-white px-6 py-3.5 font-semibold hover:bg-white/20">이노엔몰</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="border-t border-ink05" style="background:rgba(255,255,255,.6)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center w-9 h-9 rounded-xl text-white font-display font-bold text-lg" style="background:var(--c-brand-600)">H</span>
+          <span class="font-display font-bold text-lg tracking-tight">HK이노엔</span>
+        </div>
+        <p class="mt-5 text-sm t-ink55 leading-relaxed break-keep">
+          에이치케이이노엔(주) · 대표이사 곽달원<br>
+          사업자번호 201-86-38914<br>
+          충청북도 청주시 흥덕구 오송읍 오송생명2로 239
+        </p>
+      </div>
+      <div class="text-sm t-ink55 space-y-2">
+        <p class="font-semibold t-ink mb-3">고객센터</p>
+        <p>대표전화 <span class="tnum">031-5176-4000</span></p>
+        <p>고객상담 <span class="tnum">080-700-8802</span></p>
+      </div>
+      <div class="text-sm">
+        <p class="font-semibold t-ink mb-3">바로가기</p>
+        <ul class="space-y-2 t-ink55">
+          <li><a href="#products" class="silk hover:text-[var(--c-brand-700)]">제품 소개</a></li>
+          <li><a href="#rnd" class="silk hover:text-[var(--c-brand-700)]">R&amp;D</a></li>
+          <li><a href="#esg" class="silk hover:text-[var(--c-brand-700)]">지속가능경영</a></li>
+        </ul>
+        <div class="flex gap-2 mt-5">
+          <a href="https://www.youtube.com/@CH_inno.N" target="_blank" rel="noopener" class="sns silk grid place-items-center w-10 h-10 rounded-full t-ink60" style="background:var(--c-ink-05)" aria-label="유튜브"><iconify-icon icon="mdi:youtube" class="text-xl" aria-hidden="true"></iconify-icon></a>
+          <a href="https://www.instagram.com/inno.n_official/" target="_blank" rel="noopener" class="sns silk grid place-items-center w-10 h-10 rounded-full t-ink60" style="background:var(--c-ink-05)" aria-label="인스타그램"><iconify-icon icon="mdi:instagram" class="text-xl" aria-hidden="true"></iconify-icon></a>
+          <a href="https://www.linkedin.com/company/inno-n/" target="_blank" rel="noopener" class="sns silk grid place-items-center w-10 h-10 rounded-full t-ink60" style="background:var(--c-ink-05)" aria-label="링크드인"><iconify-icon icon="mdi:linkedin" class="text-xl" aria-hidden="true"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-ink05 flex flex-wrap items-center justify-between gap-4 text-xs t-ink40">
+      <p>© 2026 HK inno.N Corp. All Rights Reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="silk hover:text-[var(--c-brand-700)] font-medium">개인정보처리방침</a>
+        <a href="#" class="silk hover:text-[var(--c-brand-700)]">이용약관</a>
+        <a href="#" class="silk hover:text-[var(--c-brand-700)]">법적고지</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e, i) {
+        if (e.isIntersecting) {
+          e.target.style.transitionDelay = Math.min(i * 70, 280) + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+
+  var nav = document.getElementById('nav');
+  var onScroll = function () { nav.classList.toggle('nav-scrolled', window.scrollY > 24); };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var menu = document.getElementById('mobileMenu');
+  var burger = document.getElementById('burger');
+  var openMenu = function () { menu.classList.remove('hidden'); document.body.style.overflow = 'hidden'; burger.setAttribute('aria-expanded', 'true'); };
+  var closeMenu = function () { menu.classList.add('hidden'); document.body.style.overflow = ''; burger.setAttribute('aria-expanded', 'false'); };
+  burger.addEventListener('click', openMenu);
+  document.getElementById('closeMenu').addEventListener('click', closeMenu);
+  document.querySelectorAll('.m-link').forEach(function (a) { a.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.classList.contains('hidden')) closeMenu(); });
+})();
+</script>
+</body>
+</html>
